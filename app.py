@@ -126,20 +126,20 @@ else:
         st.plotly_chart(rapikan(fig), width='stretch')
     with b:
         fig = px.scatter(smt, x='nilai_s1', y='nilai_s2', color='status', color_discrete_map=WARNA, opacity=0.45,
-                         hover_data=['program_studi', 'usia', 'biaya_kuliah'], title='Nilai semester 1 dan semester 2',
+                         hover_data=['program_studi', 'usia', 'biaya_kuliah', 'beasiswa'], title='Nilai semester 1 dan semester 2',
                          labels={'nilai_s1': 'Nilai semester 1 (0–20)', 'nilai_s2': 'Nilai semester 2 (0–20)', 'status': 'Status',
-                                 'program_studi': 'Program studi', 'usia': 'Usia', 'biaya_kuliah': 'Biaya kuliah'})
+                                 'program_studi': 'Program studi', 'usia': 'Usia', 'biaya_kuliah': 'Biaya kuliah', 'beasiswa': 'Beasiswa'})
         st.plotly_chart(rapikan(fig), width='stretch')
 
 # ---------- BARIS 3 ----------
 a, b = st.columns(2)
 with a:
     ukuran = st.selectbox('Distribusi', ['Usia saat mendaftar', 'Nilai masuk'])
-    kol, lebar = ('usia', 2) if ukuran == 'Usia saat mendaftar' else ('nilai_masuk', 5)
+    kol, lebar, awal, akhir = ('usia', 2, 16, 72) if ukuran == 'Usia saat mendaftar' else ('nilai_masuk', 5, 95, 195)
     fig = px.histogram(d, x=kol, facet_row='status', color='status', color_discrete_map=WARNA, histnorm='percent',
                        category_orders={'status': ['Dropout', 'Graduate']}, title=f'Distribusi {ukuran.lower()}',
                        labels={kol: ukuran, 'status': 'Status'})
-    fig.update_traces(xbins=dict(size=lebar), marker_line=dict(color='white', width=1),
+    fig.update_traces(xbins=dict(start=awal, end=akhir, size=lebar), marker_line=dict(color='white', width=1),
                       hovertemplate='%{x}: %{y:.1f}% mahasiswa<extra></extra>')
     fig.update_yaxes(title='% mahasiswa')
     fig.for_each_annotation(lambda t: t.update(text=t.text.split('=')[-1]))
